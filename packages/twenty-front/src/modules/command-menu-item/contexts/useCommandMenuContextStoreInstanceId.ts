@@ -1,5 +1,5 @@
-import { CommandMenuContext } from '@/command-menu-item/contexts/CommandMenuContext';
-import { useContext } from 'react';
+import { ContextStoreComponentInstanceContext } from '@/context-store/states/contexts/ContextStoreComponentInstanceContext';
+import { useAvailableComponentInstanceId } from '@/ui/utilities/state/component-state/hooks/useAvailableComponentInstanceId';
 
 export const useCommandMenuContextStoreInstanceId = () =>
-  useContext(CommandMenuContext).contextStoreInstanceId;
+  useAvailableComponentInstanceId(ContextStoreComponentInstanceContext);

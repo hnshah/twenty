@@ -16,19 +16,13 @@ type CommandMenuPageContext = {
   hasAnySoftDeleteFilterOnView: boolean;
 };
 
-export const useCommandMenuPageContext = ({
-  contextStoreInstanceId,
-}: {
-  contextStoreInstanceId?: string;
-} = {}): CommandMenuPageContext => {
+export const useCommandMenuPageContext = (): CommandMenuPageContext => {
   const contextStoreCurrentObjectMetadataItemId = useAtomComponentStateValue(
     contextStoreCurrentObjectMetadataItemIdComponentState,
-    contextStoreInstanceId,
   );
 
   const contextStoreCurrentViewId = useAtomComponentStateValue(
     contextStoreCurrentViewIdComponentState,
-    contextStoreInstanceId,
   );
 
   const { objectMetadataItems } = useObjectMetadataItems();
@@ -43,12 +37,10 @@ export const useCommandMenuPageContext = ({
 
   const contextStoreCurrentViewType = useAtomComponentStateValue(
     contextStoreCurrentViewTypeComponentState,
-    contextStoreInstanceId,
   );
 
   const contextStoreIsPageInEditMode = useAtomComponentStateValue(
     contextStoreIsPageInEditModeComponentState,
-    contextStoreInstanceId,
   );
 
   const hasAnySoftDeleteFilterOnView = useAtomComponentSelectorValue(

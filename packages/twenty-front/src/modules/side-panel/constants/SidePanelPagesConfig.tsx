@@ -1,7 +1,5 @@
-import {
-  SidePanelCommandMenuDisplayPageEntry,
-  SidePanelCommandMenuEditPageEntry,
-} from '@/command-menu-item/server-items/common/components/SidePanelCommandMenuPageEntries';
+import { SidePanelCommandMenuDisplayPageEntry } from '@/command-menu-item/server-items/common/components/SidePanelCommandMenuDisplayPageEntry';
+import { SidePanelCommandMenuEditPageEntry } from '@/command-menu-item/server-items/common/components/SidePanelCommandMenuEditPageEntry';
 import { SidePanelAIChatThreadsPage } from '@/side-panel/pages/ai-chat-threads/components/SidePanelAIChatThreadsPage';
 import { SidePanelAskAIPage } from '@/side-panel/pages/ask-ai/components/SidePanelAskAIPage';
 import { SidePanelCalendarEventPage } from '@/side-panel/pages/calendar-event/components/SidePanelCalendarEventPage';

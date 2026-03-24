@@ -2,7 +2,6 @@ import { FIND_COMMAND_MENU_ITEM_DEFAULT_VALUES } from '@/command-menu-item/graph
 import { commandMenuItemsDraftState } from '@/command-menu-item/server-items/edit/states/commandMenuItemsDraftState';
 import { useQuery } from '@apollo/client/react';
 import { useStore } from 'jotai';
-import { useCallback, useMemo } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import {
   type FindCommandMenuItemDefaultValuesQuery,
@@ -27,18 +26,14 @@ export const useResetCommandMenuItemsDraft = ({
     fetchPolicy: 'cache-first',
   });
 
-  const commandMenuItemDefaultValuesById = useMemo(
-    () =>
-      new Map(
-        (data?.commandMenuItemDefaultValues ?? []).map((defaultValues) => [
-          defaultValues.id,
-          defaultValues,
-        ]),
-      ),
-    [data?.commandMenuItemDefaultValues],
+  const commandMenuItemDefaultValuesById = new Map(
+    (data?.commandMenuItemDefaultValues ?? []).map((defaultValues) => [
+      defaultValues.id,
+      defaultValues,
+    ]),
   );
 
-  const resetCommandMenuItemsDraft = useCallback(() => {
+  const resetCommandMenuItemsDraft = () => {
     const draft = store.get(commandMenuItemsDraftState.atom);
 
     if (!isDefined(draft)) {
@@ -61,7 +56,7 @@ export const useResetCommandMenuItemsDraft = ({
     });
 
     store.set(commandMenuItemsDraftState.atom, resetDraft);
-  }, [commandMenuItemDefaultValuesById, store]);
+  };
 
   return {
     commandMenuItemDefaultValuesById,

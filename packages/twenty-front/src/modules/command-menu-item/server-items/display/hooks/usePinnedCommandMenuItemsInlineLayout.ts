@@ -3,7 +3,7 @@ import { PINNED_COMMAND_MENU_ITEMS_GAP } from '@/command-menu-item/server-items/
 import { commandMenuPinnedInlineLayoutState } from '@/command-menu-item/server-items/display/states/commandMenuPinnedInlineLayoutState';
 import { getVisibleCommandMenuItemCountForContainerWidth } from '@/command-menu-item/server-items/display/utils/getVisibleCommandMenuItemCountForContainerWidth';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 
 type ElementDimensions = {
   width: number;
@@ -20,54 +20,40 @@ export const usePinnedCommandMenuItemsInlineLayout = ({
   const [commandMenuPinnedInlineLayout, setCommandMenuPinnedInlineLayout] =
     useAtomState(commandMenuPinnedInlineLayoutState);
 
-  const pinnedCommandMenuItemsSortedByPosition = useMemo(
-    () =>
-      [...pinnedCommandMenuItems].sort(
-        (firstPinnedCommandMenuItem, secondPinnedCommandMenuItem) =>
-          firstPinnedCommandMenuItem.position -
-          secondPinnedCommandMenuItem.position,
-      ),
-    [pinnedCommandMenuItems],
+  const pinnedCommandMenuItemsSortedByPosition = [
+    ...pinnedCommandMenuItems,
+  ].sort(
+    (firstPinnedCommandMenuItem, secondPinnedCommandMenuItem) =>
+      firstPinnedCommandMenuItem.position -
+      secondPinnedCommandMenuItem.position,
   );
 
-  const pinnedCommandMenuItemKeysInDisplayOrder = useMemo(
-    () =>
-      pinnedCommandMenuItemsSortedByPosition.map(
-        (pinnedCommandMenuItem) => pinnedCommandMenuItem.key,
-      ),
-    [pinnedCommandMenuItemsSortedByPosition],
-  );
+  const pinnedCommandMenuItemKeysInDisplayOrder =
+    pinnedCommandMenuItemsSortedByPosition.map(
+      (pinnedCommandMenuItem) => pinnedCommandMenuItem.key,
+    );
 
-  const visiblePinnedCommandMenuItemCount = useMemo(
-    () =>
-      getVisibleCommandMenuItemCountForContainerWidth({
-        commandMenuItemKeysInDisplayOrder:
-          pinnedCommandMenuItemKeysInDisplayOrder,
-        commandMenuItemWidthsByKey:
-          commandMenuPinnedInlineLayout.commandMenuItemWidthsByKey,
-        commandMenuItemsContainerWidth:
-          commandMenuPinnedInlineLayout.containerWidth,
-        commandMenuItemsGapWidth: PINNED_COMMAND_MENU_ITEMS_GAP,
-      }),
-    [commandMenuPinnedInlineLayout, pinnedCommandMenuItemKeysInDisplayOrder],
-  );
+  const visiblePinnedCommandMenuItemCount =
+    getVisibleCommandMenuItemCountForContainerWidth({
+      commandMenuItemKeysInDisplayOrder:
+        pinnedCommandMenuItemKeysInDisplayOrder,
+      commandMenuItemWidthsByKey:
+        commandMenuPinnedInlineLayout.commandMenuItemWidthsByKey,
+      commandMenuItemsContainerWidth:
+        commandMenuPinnedInlineLayout.containerWidth,
+      commandMenuItemsGapWidth: PINNED_COMMAND_MENU_ITEMS_GAP,
+    });
 
-  const pinnedInlineCommandMenuItems = useMemo(
-    () =>
-      pinnedCommandMenuItemsSortedByPosition.slice(
-        0,
-        visiblePinnedCommandMenuItemCount,
-      ),
-    [pinnedCommandMenuItemsSortedByPosition, visiblePinnedCommandMenuItemCount],
-  );
+  const pinnedInlineCommandMenuItems =
+    pinnedCommandMenuItemsSortedByPosition.slice(
+      0,
+      visiblePinnedCommandMenuItemCount,
+    );
 
-  const pinnedOverflowCommandMenuItems = useMemo(
-    () =>
-      pinnedCommandMenuItemsSortedByPosition.slice(
-        visiblePinnedCommandMenuItemCount,
-      ),
-    [pinnedCommandMenuItemsSortedByPosition, visiblePinnedCommandMenuItemCount],
-  );
+  const pinnedOverflowCommandMenuItems =
+    pinnedCommandMenuItemsSortedByPosition.slice(
+      visiblePinnedCommandMenuItemCount,
+    );
 
   const onContainerDimensionChange = useCallback(
     (dimensions: ElementDimensions) => {
