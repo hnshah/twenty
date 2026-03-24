@@ -11,9 +11,11 @@ export const SidePanelCommandMenuEditPageEntry = () => {
     FeatureFlagKey.IS_COMMAND_MENU_ITEM_ENABLED,
   );
 
-  if (!isCommandMenuItemEnabled) {
-    return <SidePanelRootPage />;
-  }
+  const pageContent = isCommandMenuItemEnabled ? (
+    <SidePanelCommandMenuItemEditPage />
+  ) : (
+    <SidePanelRootPage />
+  );
 
   return (
     <ContextStoreComponentInstanceContext.Provider
@@ -24,7 +26,7 @@ export const SidePanelCommandMenuEditPageEntry = () => {
         displayType="listItem"
         containerType="command-menu-list"
       >
-        <SidePanelCommandMenuItemEditPage />
+        {pageContent}
       </CommandMenuContextProvider>
     </ContextStoreComponentInstanceContext.Provider>
   );
